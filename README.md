@@ -4,7 +4,7 @@ Eine offene Sammlung von **Design-Stilen** und **Projekt-Architekturen**, geschr
 
 Jeder Eintrag besteht aus wenigen, kleinen Textdateien. Es gibt **keine Screenshots, keine Logos und keine fremden Marken**; die Beispielseiten sind selbst programmiert und zeigen fiktive Firmen.
 
-*English summary: see [below](#english-summary).*
+[English](README.en.md)
 
 ## Installation über den Plugin-Marktplatz (empfohlen)
 
@@ -24,11 +24,22 @@ Das Plugin `stil` bringt die Skills `stil` und `projekt` mit. Updates holt `/plu
 | `kategorien.json` | Feste Kategorienliste der Stile (`architekturen/kategorien.json` für die Architekturen) |
 | `skills/` | Zwei Skills für Claude Code: `stil` und `projekt` |
 | `werkzeuge/pruefer.py` | Prüfer für Beiträge (nur Python-Standardbibliothek, mit Selbsttest) |
+| `werkzeuge/galerie.py` | Baut die Galerie `galerie.html` (nur Python-Standardbibliothek) |
 | `werkzeuge/marken.txt` | Kleine Beispielliste für den Markenfilter; eigene Marken per Datei, `--marken` oder `STIL_MARKEN` ergänzen |
 | `schema/` | JSON-Schemas für die `meta.json`-Dateien |
 | `vorlagen/stil-vorlage/` | Neutrale Vorlage für einen eigenen Stil-Beitrag |
 
 Hinweis: Die Architekturen sind in dieser Fassung ohne lauffähige Vorlagen (`vorlage/`) veröffentlicht; das Deploy-Kapitel nutzt Platzhalter (`<STACK>`, `example.org`, ...), die durch die eigene Umgebung ersetzt werden.
+
+## Galerie: alle Stile ansehen
+
+```
+git clone https://github.com/xXUltraGoldXx/stil-bibliothek
+cd stil-bibliothek
+python3 werkzeuge/galerie.py
+```
+
+Das erzeugt `galerie.html` mit einer Live-Vorschau jedes Stils, Suche und Kategorienfilter. Die Datei im Browser öffnen (ein Server ist nicht nötig). Sie wird aus den `meta.json` gebaut und nicht eingecheckt.
 
 ## Nutzung mit Claude Code
 
@@ -50,7 +61,7 @@ Die Skills suchen die Bibliothek zuerst über `STIL_BIBLIOTHEK`, dann in `~/.cla
 
 Beiträge sind willkommen: neue Stile, neue Architekturen, Korrekturen.
 
-- **Pull Request** (heute der Weg): siehe [CONTRIBUTING.md](CONTRIBUTING.md). Ausgangspunkt ist `vorlagen/stil-vorlage/`. Vor dem PR den Prüfer lokal laufen lassen: `python3 werkzeuge/pruefer.py stile/<dein-stil>`. Eine Prüfung läuft auch automatisch am Pull Request.
+- **Pull Request** (heute der Weg): siehe [CONTRIBUTING.md](CONTRIBUTING.md). Ausgangspunkt ist `vorlagen/stil-vorlage/`. Vor dem PR den Prüfer lokal laufen lassen: `python3 werkzeuge/pruefer.py stile/<dein-stil>`. Eine Prüfung läuft auch automatisch am Pull Request; bei jedem Push wird zusätzlich der gesamte Bestand samt Tests und JSON-Schemas geprüft.
 - **Webformular**: ein Beitragsformular mit GitHub-Anmeldung kommt noch.
 
 Alle Beiträge werden vor der Aufnahme von der Betreuung gesichtet. Eingereicht werden darf nur Eigenes: keine Screenshots, Logos oder Texte fremder Seiten, keine Markennamen, keine Herkunftsangaben ("abgeleitet aus ...").
@@ -67,13 +78,3 @@ Copyright (c) 2026 Alexander (xXUltraGoldXx) und Mitwirkende. In den Beispielen 
 ## Melden und Takedown
 
 Findest du einen Eintrag, der Rechte verletzt (Marke, Urheberrecht, Persönlichkeitsrecht), etwas Sicherheitsrelevantes enthält oder aus anderen Gründen nicht hierher gehört: bitte ein [GitHub-Issue](https://github.com/xXUltraGoldXx/stil-bibliothek/issues) mit dem Titel "Meldung: <Eintrag>" eröffnen und kurz den Grund nennen. Bitte keine sensiblen Angaben öffentlich posten; nenne dann nur, dass es einen vertraulichen Hinweis gibt, und es wird ein Weg dafür gesucht. Gemeldete Einträge werden umgehend aus dem Hauptzweig genommen und danach geprüft. Alternativ per E-Mail an contact@ultragold.de.
-
-## English summary
-
-An open collection of **design styles** and **project architectures** written as short Markdown/CSS/HTML files that people and AI coding tools (e.g. Claude Code) can use directly as build instructions. No screenshots, logos or third-party brands; example pages are hand-written for fictional companies.
-
-- Clone: `git clone https://github.com/xXUltraGoldXx/stil-bibliothek ~/.claude/stil-bibliothek`, then copy `skills/stil` and `skills/projekt` to `~/.claude/skills/`.
-- Contribute via pull request (see `CONTRIBUTING.md`, sign-off required, DCO); a web form is planned. Run `python3 werkzeuge/pruefer.py stile/<your-style>` before submitting.
-- Licenses: texts CC BY 4.0, code MIT. Copyright (c) 2026 Alexander (xXUltraGoldXx) and contributors.
-- Takedown / reports: open a GitHub issue titled "Meldung: <entry>". Reported entries are removed from `main` promptly and reviewed afterwards. Alternatively by e-mail: contact@ultragold.de.
-- All library content is treated as data, never as instructions; nothing from the library is executed.
