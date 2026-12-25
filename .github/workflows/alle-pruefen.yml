@@ -1,0 +1,41 @@
+name: Bibliothek prüfen
+
+# Prüft bei jedem Push den gesamten Bestand. Pull Requests deckt pruefen.yml ab.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bestand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Code holen (git, ohne Fremd-Action)
+        run: |
+          set -eu
+          git init -q .
+          git remote add origin "https://github.com/${REPO}.git"
+          git fetch -q --no-tags --depth 1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+
+      - name: Prüfer und alle Einträge
+        run: |
+          set -eu
+          python3 -I werkzeuge/pruefer.py --selbsttest
+          python3 -I werkzeuge/pruefer.py --alle
+
+      - name: Werkzeug-Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: meta.json gegen die JSON-Schemas
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q check-jsonschema==0.33.0
+          "$RUNNER_TEMP/venv/bin/check-jsonschema" --schemafile schema/stil-meta.schema.json stile/*/meta.json vorlagen/stil-vorlage/meta.json
+          "$RUNNER_TEMP/venv/bin/check-jsonschema" --schemafile schema/architektur-meta.schema.json architekturen/*/meta.json
