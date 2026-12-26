@@ -33,6 +33,10 @@ Hinweis: Die Architekturen sind in dieser Fassung ohne lauffähige Vorlagen (`vo
 
 ## Galerie: alle Stile ansehen
 
+Online: <https://xxultragoldxx.github.io/stil-bibliothek/>
+
+Lokal bauen:
+
 ```
 git clone https://github.com/xXUltraGoldXx/stil-bibliothek
 cd stil-bibliothek

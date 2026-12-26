@@ -16,6 +16,8 @@ cd stil-bibliothek
 python3 werkzeuge/galerie.py
 ```
 
+The gallery is also online: <https://xxultragoldxx.github.io/stil-bibliothek/>
+
 This writes `galerie.html` with a live preview of every style, search and a category filter. Open the file in a browser; no server needed. Search terms and categories are in German, like the entries.
 
 ## What is inside
